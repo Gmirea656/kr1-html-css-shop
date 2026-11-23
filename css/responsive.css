@@ -66,12 +66,11 @@ main {
   position: static;
 }
 
-/* На телефоне шапка — сетка 3 колонки: логотип сверху, ниже 5 пунктов меню и кнопка кабинета (3×2) */
 .site-header__inner {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
   position: relative;   /* точка отсчёта для лампочки-выключателя */
   width: min(100% - 32px, var(--container-width));
   margin-inline: auto;
@@ -87,19 +86,19 @@ main {
   height: 330px;
 }
 
-.site-header__logo {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-bottom: var(--space-xs);
+.site-nav {
+  width: 100%;
 }
 
-/* Меню и список «растворяются», чтобы пункты стали ячейками сетки шапки */
-.site-nav,
-.site-nav__list {
-  display: contents;
+/* На телефоне пункт «О нас» убран из шапки (ссылка есть на главной и в футере), остальные 4 пункта в один ряд */
+.site-nav__item--about {
+  display: none;
 }
 
 .site-nav__list {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
   gap: var(--space-xs);
   margin: 0;
   padding: 0;
@@ -112,7 +111,7 @@ main {
   justify-content: center;
   min-height: 44px;
   padding: 0 4px;
-  font-size: 15px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -337,11 +336,12 @@ main {
   overflow: auto;
 }
 
-/* Кнопка «Личный кабинет»: на телефоне шестая ячейка сетки шапки */
+/* Кнопка «Личный кабинет»: на телефоне иконка в правом верхнем углу шапки */
 .account-link {
-  position: static;
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  top: var(--space-md);
+  right: 0;
+  display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
   min-height: 44px;
@@ -580,6 +580,13 @@ main {
    7. От 640px: небольшой планшет
    =============================== */
 
+/* ===== От 390px: на телефонах пошире шрифт меню 15px ===== */
+@media (min-width: 390px) {
+  .site-nav__link {
+    font-size: 15px;
+  }
+}
+
 @media (min-width: 640px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -604,7 +611,6 @@ main {
 
   /* Логотип и меню в одну строку */
   .site-header__inner {
-    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -617,13 +623,13 @@ main {
     width: auto;
   }
 
+  .site-nav__item--about {
+    display: block;
+  }
+
   .site-nav__list {
     display: flex;
     flex-wrap: wrap;
-  }
-
-  .site-header__logo {
-    margin-bottom: 0;
   }
 
   .site-nav__link {
@@ -689,7 +695,7 @@ main {
 
   /* Кнопка кабинета встаёт в строку шапки справа */
   .account-link {
-    display: inline-flex;
+    position: static;
     flex: none;
   }
 
