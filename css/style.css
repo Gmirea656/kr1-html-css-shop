@@ -507,6 +507,41 @@ a:focus-visible {
   }
 }
 
+.catalog-filters__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.catalog-filters__summary::-webkit-details-marker {
+  display: none;
+}
+
+.catalog-filters__summary h2 {
+  margin: 0;
+}
+
+.catalog-filters__summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.catalog-filters__details[open] > .catalog-filters__summary::after {
+  transform: rotate(-135deg);
+}
+
+.catalog-filters__details[open] > .catalog-filters__summary {
+  margin-bottom: var(--space-md);
+}
+
 .catalog-filters {
   padding: var(--space-md);
   border: 1px solid var(--color-border);

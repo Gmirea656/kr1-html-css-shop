@@ -303,6 +303,22 @@ if (popularGrid) {
 // Каталог: фильтр.
 const catalogGrid = document.getElementById('catalog-grid');
 const catalogForm = document.getElementById('catalog-form');
+const filtersDetails = document.getElementById('filters-details');
+
+// Фильтры сворачиваются на телефоне и планшете; от 1024px всегда раскрыты.
+if (filtersDetails) {
+  const wideScreen = window.matchMedia('(min-width: 1024px)');
+
+  wideScreen.addEventListener('change', () => {
+    filtersDetails.open = wideScreen.matches;
+  });
+
+  filtersDetails.querySelector('summary').addEventListener('click', (event) => {
+    if (wideScreen.matches) {
+      event.preventDefault();
+    }
+  });
+}
 
 if (catalogGrid && catalogForm) {
   const countText = document.getElementById('catalog-count');
