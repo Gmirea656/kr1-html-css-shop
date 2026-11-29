@@ -445,6 +445,7 @@ a:focus-visible {
 
 .product-card__badge {
   position: absolute;
+  z-index: 1;
   top: var(--space-lg);
   right: var(--space-lg);
   padding: var(--space-xs) var(--space-sm);

@@ -990,6 +990,12 @@ if (cartPage) {
       const entry = getCart().find((item) => item.id === id);
       const step = Number(stepButton.dataset.cartStep);
 
+      if (entry.quantity + step < 1) {
+        saveCart(getCart().filter((item) => item.id !== id));
+        renderCart();
+        return;
+      }
+
       setQuantity(id, entry.quantity + step);
       cartList.querySelector(`[data-id="${id}"] [data-cart-step="${step}"]`)?.focus();
     }

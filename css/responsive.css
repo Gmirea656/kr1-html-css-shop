@@ -72,13 +72,13 @@ main {
   position: relative;
   width: min(100% - 32px, var(--container-width));
   margin-inline: auto;
-  padding: var(--space-md) 0 var(--space-md) 28px;
+  padding: var(--space-md) 0 var(--space-md) 34px;
 }
 
 .pull {
   position: absolute;
   top: -60px;
-  left: -28px;
+  left: -18px;
   width: 60px;
   height: 330px;
 }
