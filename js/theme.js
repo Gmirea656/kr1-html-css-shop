@@ -13,7 +13,6 @@ if (pull) {
   const bulbGroup = document.getElementById('bulb-group');
 
   // ===== Настройки (координаты SVG) =====
-  // Длина шнура в покое: на широких экранах лампочка висит ниже, ближе к заголовку.
   const restQueries = [
     [window.matchMedia('(min-width: 1280px)'), 172],
     [window.matchMedia('(min-width: 1024px)'), 133]
@@ -24,36 +23,35 @@ if (pull) {
     return match ? match[1] : 100;
   }
 
-  const COMPACT_REST = 93;   // шнур втянут: лампочка почти целиком в шапке, снизу выступает ~10px
+  const COMPACT_REST = 93;
   const stickyQuery = window.matchMedia('(min-width: 768px)');
 
-  let compact = false;       // true, когда страница прокручена
-  let REST = getRest();      // текущая длина шнура
-  let restTarget = REST;     // длина, к которой шнур плавно движется
+  let compact = false;
+  let REST = getRest();
+  let restTarget = REST;
 
   function updateRestTarget() {
     restTarget = compact ? COMPACT_REST : getRest();
 
     if (reduceMotion) {
-      REST = restTarget;   // без анимации
+      REST = restTarget;
     }
   }
-  const MAX_PULL = 75;    // насколько максимум можно оттянуть
-  const THRESHOLD = 30;   // порог: дальше этого отпускание переключает тему
+  const MAX_PULL = 75;
+  const THRESHOLD = 30;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ===== Состояние физики =====
-  let pullY = 0;          // растяжение шнура
-  let velY = 0;           // скорость растяжения
-  let angle = 0;          // угол наклона (градусы)
-  let velA = 0;           // угловая скорость
+  let pullY = 0;
+  let velY = 0;
+  let angle = 0;
+  let velA = 0;
   let dragging = false;
   let startX = 0;
   let startY = 0;
   let moved = 0;
   let running = false;
 
-  // Рисуем текущее состояние: удлиняем шнур, двигаем лампочку, поворачиваем всё вокруг подвеса.
   function draw() {
     const y = REST + pullY;
 
@@ -68,20 +66,18 @@ if (pull) {
   let lastTime = 0;
   let lag = 0;
 
-  // Один шаг физики: две независимые «пружины» (вертикаль и маятник) возвращаются к нулю.
   function step() {
     if (!dragging) {
-      velY += -pullY * 0.14;   // сила пружины пропорциональна растяжению
-      velY *= 0.82;            // затухание
+      velY += -pullY * 0.14;
+      velY *= 0.82;
       pullY += velY;
 
-      velA += -angle * 0.04;   // маятник качается плавно и дольше, затухание слабее
+      velA += -angle * 0.04;
       velA *= 0.96;
       angle += velA;
       angle = Math.max(-25, Math.min(25, angle));
     }
 
-    // Длина шнура плавно подтягивается к цели (около 0,7 с).
     REST += (restTarget - REST) * 0.07;
 
     if (Math.abs(restTarget - REST) < 0.3) {
@@ -94,7 +90,6 @@ if (pull) {
       lastTime = now;
     }
 
-    // Накопленное время делим на шаги; ограничение защищает от «прыжка» после паузы вкладки.
     lag += Math.min(now - lastTime, 100);
     lastTime = now;
 
@@ -143,15 +138,13 @@ if (pull) {
       // localStorage может быть недоступен — тема просто не сохранится.
     }
 
-    // Лучики показываем только когда лампочка загорается.
     if (next === 'light' && !reduceMotion) {
       pull.classList.remove('burst');
-      void pull.getBoundingClientRect();   // перезапускаем анимацию
+      void pull.getBoundingClientRect();
       pull.classList.add('burst');
     }
   }
 
-  // Рывок без мыши (клавиатура или короткий тап).
   function kick() {
     if (reduceMotion) {
       return;
@@ -168,7 +161,7 @@ if (pull) {
     startX = e.clientX;
     startY = e.clientY;
     moved = 0;
-    pull.setPointerCapture(e.pointerId);   // ловим движение, даже если курсор ушёл с кнопки
+    pull.setPointerCapture(e.pointerId);
     startLoop();
   });
 
@@ -181,8 +174,8 @@ if (pull) {
     const dx = e.clientX - startX;
 
     moved = Math.max(moved, dy, Math.abs(dx));
-    pullY = MAX_PULL * (1 - Math.exp(-dy / MAX_PULL));        // «резинка»: дальше тянешь — тяжелее
-    angle = Math.max(-15, Math.min(15, dx * 0.15));           // лампочка наклоняется за курсором
+    pullY = MAX_PULL * (1 - Math.exp(-dy / MAX_PULL));
+    angle = Math.max(-15, Math.min(15, dx * 0.15));
   });
 
   pull.addEventListener('pointerup', () => {
@@ -192,7 +185,7 @@ if (pull) {
 
     dragging = false;
 
-    const tapped = moved < 5;   // короткий клик без движения
+    const tapped = moved < 5;
 
     if (pullY > THRESHOLD || tapped) {
       toggleTheme();
@@ -212,7 +205,6 @@ if (pull) {
     startLoop();
   });
 
-  // Клавиатура: Enter и пробел вызывают click с detail = 0.
   pull.addEventListener('click', (e) => {
     if (e.detail === 0) {
       toggleTheme();
@@ -220,7 +212,6 @@ if (pull) {
     }
   });
 
-  // При изменении ширины окна пересчитываем длину шнура.
   restQueries.forEach(([query]) => {
     query.addEventListener('change', () => {
       updateRestTarget();
@@ -236,7 +227,6 @@ if (pull) {
     const delta = window.scrollY - lastScroll;
     lastScroll = window.scrollY;
 
-    // Шнур втягивается после прокрутки на 120px и опускается обратно ниже 60px.
     const shouldCompact = stickyQuery.matches && (compact ? window.scrollY > 60 : window.scrollY > 120);
 
     if (shouldCompact !== compact) {
@@ -249,7 +239,6 @@ if (pull) {
       return;
     }
 
-    // Лёгкий толчок: сила небольшая и ограничена, чтобы качание было еле заметным.
     if (Math.abs(velA) < 0.18) {
       velA += Math.max(-0.1, Math.min(0.1, delta * -0.001));
     }
@@ -257,13 +246,10 @@ if (pull) {
     startLoop();
   }, { passive: true });
 
-  // Страница могла открыться уже прокрученной (обновление в середине страницы).
   compact = stickyQuery.matches && window.scrollY > 120;
   updateRestTarget();
   REST = restTarget;
 
-  // Длина шнура с предыдущей страницы: начинаем с неё и плавно идём к нужной,
-  // чтобы лампочка не прыгала при переходе между страницами.
   try {
     const saved = Number(sessionStorage.getItem('cordRest'));
 
@@ -282,7 +268,6 @@ if (pull) {
     }
   });
 
-  // Тема могла измениться на другой странице или во вкладке: при возврате назад
   // (кэш страницы в Android/Chrome) и при возвращении к вкладке перечитываем её.
   function syncTheme() {
     let saved = null;
@@ -315,7 +300,6 @@ if (pull) {
   pull.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
   draw();
 
-  // Показываем лампочку только после первой отрисовки, чтобы не мелькало неверное положение.
   pull.classList.add('pull--ready');
 
   if (REST !== restTarget) {

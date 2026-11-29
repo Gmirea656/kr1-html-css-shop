@@ -90,7 +90,6 @@ func GetShortDescription(text string, maxLength int) string {
 
 	cut := string(runes[:maxLength])
 
-	// Если в начале есть законченное предложение, показываем его целиком.
 	if end := strings.LastIndex(cut, ". "); end >= 0 && utf8.RuneCountInString(cut[:end]) > maxLength/2 {
 		return cut[:end+1]
 	}

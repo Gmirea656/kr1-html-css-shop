@@ -50,7 +50,6 @@
         </svg>
       </button>
       <script>
-        /* Лампочка сразу в нужном положении, без мигания до загрузки theme.js */
         (function () {
           try {
             var w = window.innerWidth, r = w >= 1280 ? 172 : w >= 1024 ? 133 : 100;
@@ -82,8 +81,8 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <a class="account-link" href="account.html"><svg class="account-link__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="account-link__text">Личный кабинет</span><span class="account-link__count" data-favorites-count aria-label="Избранное">0</span></a>
         <a class="cart-link" href="cart.html" aria-label="Корзина"><svg class="cart-link__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.2l2-8H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="cart-link__count" data-cart-count aria-label="Товаров в корзине">0</span></a>
+        <a class="account-link" href="account.html"><svg class="account-link__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="account-link__text">Личный кабинет</span><span class="account-link__count" data-favorites-count aria-label="Избранное">0</span></a>
       </div>
     </div>
   </header>
@@ -107,29 +106,40 @@
       </picture>
     </section>
 
-    <section class="section" id="advantages">
-      <h2 class="section__title">Почему «Накал»</h2>
+    <section class="section advantages-section" id="advantages">
+      <div class="advantages-section__intro">
+        <h2 class="section__title">Почему «Накал»</h2>
+        <p class="advantages-section__lead">Светильники от независимых мастерских: с гарантией, доставкой и возвратом.</p>
+      </div>
 
       <ul class="advantages">
         <li class="advantage reveal">
-          <svg class="advantage__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3z"/><path pathLength="1" d="M9.5 20.5h5M10 17h4"/></svg>
-          <h3 class="advantage__title">Авторские модели</h3>
-          <p class="advantage__text">Только авторские модели и проверенные мастерские.</p>
+          <svg class="advantage__icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3z"/><path pathLength="1" d="M9.5 20.5h5M10 17h4"/></svg>
+          <div class="advantage__body">
+            <h3 class="advantage__title">Авторские модели</h3>
+            <p class="advantage__text">Только авторские модели и проверенные мастерские.</p>
+          </div>
         </li>
         <li class="advantage reveal">
-          <svg class="advantage__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path pathLength="1" d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-          <h3 class="advantage__title">Гарантия 2 года</h3>
-          <p class="advantage__text">На все светильники в нашем магазине.</p>
+          <svg class="advantage__icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path pathLength="1" d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <div class="advantage__body">
+            <h3 class="advantage__title">Гарантия 2 года</h3>
+            <p class="advantage__text">На все светильники в нашем магазине.</p>
+          </div>
         </li>
         <li class="advantage reveal">
-          <svg class="advantage__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M2 6h11v10H2z"/><path pathLength="1" d="M13 9h4l4 3.5V16h-8"/><circle pathLength="1" cx="7" cy="18" r="1.8"/><circle pathLength="1" cx="17" cy="18" r="1.8"/></svg>
-          <h3 class="advantage__title">Быстрая доставка</h3>
-          <p class="advantage__text">По Москве от 1 дня, по России транспортными компаниями.</p>
+          <svg class="advantage__icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M2 6h11v10H2z"/><path pathLength="1" d="M13 9h4l4 3.5V16h-8"/><circle pathLength="1" cx="7" cy="18" r="1.8"/><circle pathLength="1" cx="17" cy="18" r="1.8"/></svg>
+          <div class="advantage__body">
+            <h3 class="advantage__title">Быстрая доставка</h3>
+            <p class="advantage__text">По Москве от 1 дня, по России транспортными компаниями.</p>
+          </div>
         </li>
         <li class="advantage reveal">
-          <svg class="advantage__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path pathLength="1" d="M20 4v5h-5"/><path pathLength="1" d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path pathLength="1" d="M4 20v-5h5"/></svg>
-          <h3 class="advantage__title">14 дней на возврат</h3>
-          <p class="advantage__text">Если лампа не подошла, мы вернём деньги.</p>
+          <svg class="advantage__icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path pathLength="1" d="M20 4v5h-5"/><path pathLength="1" d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path pathLength="1" d="M4 20v-5h5"/></svg>
+          <div class="advantage__body">
+            <h3 class="advantage__title">14 дней на возврат</h3>
+            <p class="advantage__text">Если лампа не подошла, мы вернём деньги.</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -215,7 +225,6 @@
           <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
           <li><a class="site-footer__link" href="about.html">О нас</a></li>
           <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
-          <li><a class="site-footer__link" href="order.html">Заказ</a></li>
           <li><a class="site-footer__link" href="account.html">Личный кабинет</a></li>
           <li><a class="site-footer__link" href="index.html#delivery">Доставка и гарантия</a></li>
         </ul>

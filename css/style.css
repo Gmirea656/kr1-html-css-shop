@@ -22,8 +22,8 @@
   /* Оранжевый акцент */
   --color-primary: #ff8330;
   --color-primary-hover: #ffa24d;
-  --color-on-primary: #111111;   /* тёмный текст на оранжевом фоне */
-  --color-link: #ff8330;         /* цвет ссылок и текста-акцента */
+  --color-on-primary: #111111;
+  --color-link: #ff8330;
 
   --color-danger: #ff6b6b;
   --color-success: #4cc972;
@@ -32,7 +32,7 @@
   /* Лампочка-выключатель */
   --color-cord: #8a8a8a;
   --color-socket: #3a3a3a;
-  --color-bulb: #5a5a5a;         /* лампочка выключена */
+  --color-bulb: #5a5a5a;
   --color-ray: #ffa24d;
 
   /* Отступы */
@@ -51,7 +51,6 @@
   --container-width: 1100px;
 }
 
-/* Светлая тема («лампа включена»): подключается атрибутом data-theme="light" */
 :root[data-theme="light"] {
   color-scheme: light;
 
@@ -69,7 +68,7 @@
 
   --color-cord: #4a4a4a;
   --color-socket: #2b2b2b;
-  --color-bulb: #ff8330;         /* лампочка включена */
+  --color-bulb: #ff8330;
 }
 
 /* ===============================
@@ -194,7 +193,6 @@ a:focus-visible {
   color: var(--color-primary-hover);
 }
 
-/* Лампочка-выключатель: кнопка сама не ловит указатель, тянуть можно только за лампочку */
 .pull {
   padding: 0;
   border: 0;
@@ -215,7 +213,7 @@ a:focus-visible {
 }
 
 .pull svg {
-  visibility: hidden;   /* до первой отрисовки скриптом */
+  visibility: hidden;
   display: block;
   width: 100%;
   height: 100%;
@@ -229,7 +227,7 @@ a:focus-visible {
 .pull__cord {
   stroke: var(--color-cord);
   stroke-width: 2.5;
-  stroke-dasharray: 4 2;   /* пунктир даёт «витой» вид шнура */
+  stroke-dasharray: 4 2;
 }
 
 .pull__socket {
@@ -252,7 +250,6 @@ a:focus-visible {
   cursor: grabbing;
 }
 
-/* Вспышка: кольцо и 5 лучиков появляются и пропадают при включении света */
 .pull__ray,
 .pull__ring {
   fill: none;
@@ -346,7 +343,6 @@ a:focus-visible {
   margin-top: 0;
 }
 
-/* Позиционирование: relative: точка отсчёта для бейджа */
 .product-card {
   position: relative;
   display: flex;
@@ -447,7 +443,6 @@ a:focus-visible {
   padding-right: var(--space-sm);
 }
 
-/* Позиционирование: absolute: бейдж в углу карточки */
 .product-card__badge {
   position: absolute;
   top: var(--space-lg);
@@ -478,7 +473,6 @@ a:focus-visible {
   background-color: var(--color-surface);
 }
 
-/* Позиционирование: fixed: кнопка «Наверх» (торшер-стрелка) прикреплена к окну */
 .to-top {
   position: fixed;
   z-index: 90;
@@ -780,7 +774,6 @@ a:focus-visible {
   margin-top: 0;
 }
 
-/* Позиционирование: absolute: крестик в углу окна */
 .order-dialog__close {
   position: absolute;
   top: var(--space-sm);
@@ -1488,8 +1481,8 @@ a:focus-visible {
   }
 }
 
-/* Карточки товаров выезжают по очереди (--i задаёт скрипт) */
-.product-card {
+/* Карточки выезжают по очереди только при первой отрисовке */
+.product-card--enter {
   animation: card-enter 0.45s ease backwards;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
@@ -1502,7 +1495,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-card,
+  .product-card--enter,
   .cart-link--bump .cart-link__count {
     animation: none;
   }
@@ -1513,32 +1506,36 @@ a:focus-visible {
 }
 
 /* ===== Почему «Накал», появление блоков, FAQ ===== */
-.advantage {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  transition: border-color 0.2s;
+.advantages-section__lead {
+  margin: 0;
+  color: var(--color-muted);
 }
 
-.advantage:hover {
-  border-color: var(--color-primary);
+.advantage {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.advantage:first-child {
+  border-top: 1px solid var(--color-border);
 }
 
 .advantage__icon {
-  box-sizing: content-box;
-  padding: 14px;
+  flex: none;
   color: var(--color-primary);
-  border: 2px solid var(--color-primary);
-  border-radius: 50%;
   transition: transform 0.3s;
 }
 
 .advantage:hover .advantage__icon {
-  transform: translateY(-3px);
+  transform: translateX(4px);
+}
+
+.advantage:hover .advantage__title {
+  color: var(--color-primary);
 }
 
 .advantage__title {
   margin: 0;
+  transition: color 0.2s;
 }
 
 .advantage__text {

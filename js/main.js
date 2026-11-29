@@ -107,7 +107,6 @@ document.addEventListener('click', (event) => {
 
   document.querySelectorAll(`[data-favorite="${id}"]`).forEach((item) => syncFavoriteButton(item, !wasActive));
 
-  // Короткая анимация «прыжка» сердечка.
   button.classList.remove('favorite-pulse');
   void button.offsetWidth;
   button.classList.add('favorite-pulse');
@@ -309,7 +308,6 @@ function getShortDescription(text, maxLength = 100) {
 
   const cut = text.slice(0, maxLength);
 
-  // Если в начале есть законченное предложение, показываем его целиком.
   const sentenceEnd = cut.lastIndexOf('. ');
 
   if (sentenceEnd > maxLength / 2) {
@@ -417,14 +415,17 @@ function getPriceHtml(product, className) {
   return formatPrice(finalPrice);
 }
 
-function createProductCard(product, index = 0) {
+function createProductCard(product, index = 0, animate = false) {
   const status = getProductStatus(product);
   const image = getImageSet(product.id);
   const link = `product.html?id=${product.id}`;
 
   const card = document.createElement('article');
   card.className = status.key ? `product-card product-card--${status.key}` : 'product-card';
-  card.style.setProperty('--i', Math.min(index, 8));   // задержка появления: карточки выезжают по очереди
+  if (animate) {
+    card.classList.add('product-card--enter');
+    card.style.setProperty('--i', Math.min(index, 8));
+  }
 
   card.innerHTML = `
     ${status.label ? `<span class="product-card__badge">${status.label}</span>` : ''}
@@ -440,7 +441,7 @@ function createProductCard(product, index = 0) {
     <p class="product-card__description">${getShortDescription(product.description)}</p>
     <p class="product-card__price">${getPriceHtml(product, 'product-card__price')}</p>
     <div class="product-card__actions">
-      <a class="button" href="${link}">Подробнее</a>
+      <a class="button product-card__details" href="${link}">Подробнее</a>
       ${product.inStock
         ? `<button class="button button--secondary product-card__button" type="button" data-add-to-cart="${product.id}">В корзину</button>`
         : ''}
@@ -449,8 +450,8 @@ function createProductCard(product, index = 0) {
   return card;
 }
 
-function renderProducts(container, list) {
-  container.replaceChildren(...list.map((product, index) => createProductCard(product, index)));
+function renderProducts(container, list, animate = false) {
+  container.replaceChildren(...list.map((product, index) => createProductCard(product, index, animate)));
 }
 
 /* ===============================
@@ -505,57 +506,125 @@ function renderReviewsCarousel(container, reviews, label, productId) {
 
   reviews.forEach((review, index) => {
     const slide = createReviewCard(review, review.productId || productId);
-    const dot = document.createElement('button');
 
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'слайд');
     slide.setAttribute('aria-label', `${index + 1} из ${reviews.length}`);
     track.append(slide);
-
-    dot.className = 'carousel__dot';
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Отзыв ${index + 1}`);
-    dot.addEventListener('click', () => scrollToSlide(index));
-    dots.append(dot);
   });
 
   const slides = Array.from(track.children);
   const behavior = () => (reduceMotion ? 'auto' : 'smooth');
+  const step = () => (slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
 
-  function scrollToSlide(index) {
-    const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+  function positionsCount() {
+    const visible = Math.max(1, Math.round(track.clientWidth / step()));
+
+    return Math.max(1, slides.length - visible + 1);
+  }
+
+  function scrollToPosition(index) {
+    const target = slides[Math.max(0, Math.min(positionsCount() - 1, index))];
 
     track.scrollTo({ left: target.offsetLeft - slides[0].offsetLeft, behavior: behavior() });
   }
 
-  function currentIndex() {
-    const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+  function currentPosition() {
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
 
-    return Math.round(track.scrollLeft / step);
+    return atEnd ? positionsCount() - 1 : Math.min(positionsCount() - 1, Math.round(track.scrollLeft / step()));
+  }
+
+  function renderDots() {
+    const count = positionsCount();
+
+    if (dots.children.length === count) {
+      return;
+    }
+
+    dots.replaceChildren(...Array.from({ length: count }, (_, index) => {
+      const dot = document.createElement('button');
+
+      dot.className = 'carousel__dot';
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Отзыв ${index + 1}`);
+      dot.addEventListener('click', () => {
+        scrollToPosition(index);
+        restartAutoplay();
+      });
+
+      return dot;
+    }));
   }
 
   function update() {
+    renderDots();
+
     const overflow = track.scrollWidth > track.clientWidth + 1;
-    const index = currentIndex();
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    const index = currentPosition();
 
     controls.hidden = !overflow;
     prev.disabled = index <= 0;
-    next.disabled = atEnd;
+    next.disabled = index >= positionsCount() - 1;
 
     Array.from(dots.children).forEach((dot, dotIndex) => {
-      dot.classList.toggle('is-active', dotIndex === (atEnd ? slides.length - 1 : index));
-      dot.toggleAttribute('aria-current', dotIndex === (atEnd ? slides.length - 1 : index));
+      dot.classList.toggle('is-active', dotIndex === index);
+      dot.toggleAttribute('aria-current', dotIndex === index);
     });
   }
 
-  prev.addEventListener('click', () => scrollToSlide(currentIndex() - 1));
-  next.addEventListener('click', () => scrollToSlide(currentIndex() + 1));
+  let timer = null;
+  let hovered = false;
+  let inView = true;
+
+  function tick() {
+    if (hovered || !inView || document.hidden || track.scrollWidth <= track.clientWidth + 1) {
+      return;
+    }
+
+    const index = currentPosition();
+
+    scrollToPosition(index >= positionsCount() - 1 ? 0 : index + 1);
+  }
+
+  function restartAutoplay() {
+    clearInterval(timer);
+
+    if (!reduceMotion) {
+      timer = setInterval(tick, 5000);
+    }
+  }
+
+  prev.addEventListener('click', () => {
+    scrollToPosition(currentPosition() - 1);
+    restartAutoplay();
+  });
+  next.addEventListener('click', () => {
+    scrollToPosition(currentPosition() + 1);
+    restartAutoplay();
+  });
   track.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
 
+  carousel.addEventListener('pointerenter', (event) => { hovered = event.pointerType === 'mouse'; });
+  carousel.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') {
+      hovered = false;
+      restartAutoplay();
+    }
+  });
+  carousel.addEventListener('focusin', () => { hovered = true; });
+  carousel.addEventListener('focusout', () => { hovered = false; restartAutoplay(); });
+  carousel.addEventListener('touchstart', () => { hovered = true; }, { passive: true });
+  carousel.addEventListener('touchend', () => { hovered = false; restartAutoplay(); }, { passive: true });
+
+  new IntersectionObserver((entries) => {
+    inView = entries[0].isIntersecting;
+  }).observe(carousel);
+
   container.replaceChildren(carousel);
   update();
+  restartAutoplay();
 }
 
 const homeReviews = document.getElementById('home-reviews');
@@ -572,7 +641,7 @@ if (homeReviews) {
 const popularGrid = document.getElementById('popular-grid');
 
 if (popularGrid) {
-  renderProducts(popularGrid, products.filter((product) => product.isHit));
+  renderProducts(popularGrid, products.filter((product) => product.isHit), true);
 }
 
 // Каталог: фильтр.
@@ -601,6 +670,7 @@ if (catalogGrid && catalogForm) {
   const searchInput = document.getElementById('catalog-search');
   const sortSelect = document.getElementById('catalog-sort');
 
+  let firstRender = true;
   const readNumber = (value) => (value === '' ? null : Number(value));
 
   const applyFilters = () => {
@@ -617,7 +687,8 @@ if (catalogGrid && catalogForm) {
     const filtered = filterProducts(products, filters);
     const result = sortProducts(searchProducts(filtered, searchInput.value), sortSelect.value);
 
-    renderProducts(catalogGrid, result);
+    renderProducts(catalogGrid, result, firstRender);
+    firstRender = false;
     emptyText.hidden = result.length > 0;
     countText.textContent = `Найдено товаров: ${result.length} из ${products.length}`;
   };
@@ -633,11 +704,9 @@ if (catalogGrid && catalogForm) {
     setTimeout(applyFilters, 0);
   });
 
-  // Поиск и сортировка работают сразу, без нажатия «Применить».
   searchInput.addEventListener('input', applyFilters);
   sortSelect.addEventListener('change', applyFilters);
 
-  // Ссылка вида catalog.html?type=floor сразу включает нужный тип.
   const typeFromUrl = new URLSearchParams(window.location.search).get('type');
 
   if (typeFromUrl) {
@@ -673,7 +742,7 @@ if (productPage) {
     const related = products.filter((item) => item.id !== product.id && item.type === product.type);
     const others = products.filter((item) => item.id !== product.id && item.type !== product.type);
 
-    renderProducts(document.getElementById('related-grid'), related.concat(others).slice(0, 3));
+    renderProducts(document.getElementById('related-grid'), related.concat(others).slice(0, 3), true);
     renderReviewsCarousel(document.getElementById('product-reviews'), REVIEWS[product.id], `Отзывы о товаре: ${product.name}`);
   }
 }
@@ -890,7 +959,6 @@ if (cartPage) {
       : `До бесплатной доставки курьером не хватает ${formatPrice(FREE_DELIVERY_FROM - subtotal)}. Самовывоз бесплатный.`;
   };
 
-  // Меняем количество или удаляем товар, затем перерисовываем корзину.
   const setQuantity = (id, quantity) => {
     const list = getCart();
     const entry = list.find((item) => item.id === id);
@@ -920,7 +988,6 @@ if (cartPage) {
       const step = Number(stepButton.dataset.cartStep);
 
       setQuantity(id, entry.quantity + step);
-      // После перерисовки возвращаем фокус на ту же кнопку.
       cartList.querySelector(`[data-id="${id}"] [data-cart-step="${step}"]`)?.focus();
     }
 
@@ -960,10 +1027,8 @@ if (orderForm) {
   const submitButton = document.getElementById('order-submit');
   const success = document.getElementById('order-success');
 
-  // Переход из корзины: товары берём из неё, выбор лампы и количество скрываем.
   const fromCart = new URLSearchParams(window.location.search).get('from') === 'cart' && getCart().length > 0;
 
-  // Список товаров в выпадающем списке: цена уже со скидкой.
   products.forEach((product) => {
     const option = document.createElement('option');
     const price = formatPrice(calculateFinalPrice(product.price, product.discount));
@@ -996,7 +1061,6 @@ if (orderForm) {
     const method = orderForm.elements.delivery.value;
     const isCourier = method === 'courier';
 
-    // Поля адреса нужны только для курьера.
     deliveryFields.hidden = !isCourier;
     deliveryFields.querySelectorAll('input').forEach((input) => {
       input.disabled = !isCourier;
@@ -1048,7 +1112,6 @@ if (orderForm) {
   orderForm.addEventListener('input', updateSummary);
   orderForm.addEventListener('change', updateSummary);
 
-  // Кнопки «−» и «+» у количества.
   orderForm.querySelectorAll('.qty__button').forEach((button) => {
     button.addEventListener('click', () => {
       const next = readQuantity(qtyInput) + Number(button.dataset.step);
@@ -1115,7 +1178,6 @@ if (tabs.length) {
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab));
 
-    // Стрелки, Home и End переключают вкладки с клавиатуры.
     tab.addEventListener('keydown', (event) => {
       const next = {
         ArrowRight: tabs[(index + 1) % tabs.length],
@@ -1132,25 +1194,25 @@ if (tabs.length) {
     });
   });
 
-  // Ссылка account.html#orders открывает нужную вкладку.
   const fromHash = tabs.find((tab) => tab.id === `tab-${window.location.hash.slice(1)}`);
   selectTab(fromHash || tabs[0]);
 
-  // Избранное.
   const favoritesGrid = document.getElementById('favorites-grid');
   const favoritesEmpty = document.getElementById('favorites-empty');
+
+  let firstFavorites = true;
 
   onFavoritesChange = () => {
     const ids = getFavorites();
     const list = products.filter((product) => ids.includes(product.id));
 
     favoritesEmpty.hidden = list.length > 0;
-    renderProducts(favoritesGrid, list);
+    renderProducts(favoritesGrid, list, firstFavorites);
+    firstFavorites = false;
   };
 
   onFavoritesChange();
 
-  // Заказы.
   const orders = getOrders();
 
   document.getElementById('orders-empty').hidden = orders.length > 0;
@@ -1180,7 +1242,6 @@ if (tabs.length) {
     ordersList.append(row);
   });
 
-  // Профиль.
   const profileForm = document.getElementById('profile-form');
   const profileSuccess = document.getElementById('profile-success');
   const profile = getProfile();
@@ -1253,7 +1314,6 @@ if (managerDialog) {
   document.getElementById('close-manager').addEventListener('click', () => managerDialog.close());
   document.getElementById('close-manager-icon').addEventListener('click', () => managerDialog.close());
 
-  // Закрываем окно по клику на затемнённый фон.
   managerDialog.addEventListener('click', (event) => {
     if (event.target !== managerDialog) {
       return;
@@ -1281,7 +1341,6 @@ if (toTop) {
 
     toTop.classList.toggle('to-top--hidden', !scrolled);
 
-    // Кнопка чата поднимается над кнопкой «Наверх», когда та появляется.
     if (chatButton) {
       chatButton.classList.toggle('chat-button--raised', scrolled);
     }
@@ -1351,7 +1410,6 @@ if (animatedItems.length) {
   }, { threshold: 0.3 });
 
   animatedItems.forEach((element) => {
-    // Задержка появления зависит от номера блока среди соседей.
     element.style.setProperty('--i', Array.from(element.parentElement.children).indexOf(element));
 
     if (reduceMotion) {
