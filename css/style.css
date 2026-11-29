@@ -507,6 +507,28 @@ a:focus-visible {
   }
 }
 
+.catalog-tools__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.catalog-tools__control {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--color-text);
+  background-color: var(--color-surface-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.catalog-tools__control:hover {
+  border-color: var(--color-primary);
+}
+
 .catalog-filters__summary {
   display: flex;
   align-items: center;
@@ -1213,7 +1235,8 @@ a:focus-visible {
 }
 
 /* Кнопка «Личный кабинет» в шапке */
-.account-link {
+.account-link,
+.cart-link {
   font-weight: 600;
   color: var(--color-on-primary);
   text-decoration: none;
@@ -1222,13 +1245,15 @@ a:focus-visible {
   transition: background-color 0.2s;
 }
 
-.account-link:hover {
+.account-link:hover,
+.cart-link:hover {
   color: var(--color-on-primary);
   background-color: var(--color-primary-hover);
   text-decoration: none;
 }
 
-.account-link__count {
+.account-link__count,
+.cart-link__count {
   font-size: 12px;
   font-weight: 700;
   color: var(--color-primary);
@@ -1323,5 +1348,272 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .chat-button {
     transition: background-color 0.2s;
+  }
+}
+
+/* ===== Карусель отзывов ===== */
+.review-card__product {
+  margin: var(--space-sm) 0 0;
+  font-size: 14px;
+}
+
+.carousel__button {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.carousel__button:hover:not(:disabled) {
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary);
+}
+
+.carousel__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.carousel__dot {
+  padding: 0;
+  background-color: var(--color-border);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.carousel__dot.is-active {
+  background-color: var(--color-primary);
+  transform: scale(1.3);
+}
+
+/* ===== Корзина, уведомление, анимации добавления ===== */
+.cart-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.cart-item__image {
+  background-color: #ffffff;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.cart-item__name {
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.cart-item__name:hover {
+  color: var(--color-primary-hover);
+}
+
+.cart-item__meta,
+.cart-item__old,
+.order-summary__note {
+  color: var(--color-muted);
+}
+
+.cart-item__meta {
+  font-size: 14px;
+}
+
+.cart-item__total {
+  font-weight: 700;
+}
+
+.cart-item__remove {
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-item__remove:hover {
+  color: var(--color-primary-hover);
+}
+
+.cart-empty {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.order-summary__note {
+  font-size: 14px;
+}
+
+.toast {
+  color: var(--color-text);
+  background-color: var(--color-surface-accent);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.toast__link {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.fly-image {
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.cart-link--bump .cart-link__count {
+  animation: cart-bump 0.4s ease;
+}
+
+@keyframes cart-bump {
+  40% {
+    transform: scale(1.5);
+  }
+}
+
+/* Карточки товаров выезжают по очереди (--i задаёт скрипт) */
+.product-card {
+  animation: card-enter 0.45s ease backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .cart-link--bump .cart-link__count {
+    animation: none;
+  }
+
+  .toast {
+    transition: none;
+  }
+}
+
+/* ===== Почему «Накал», появление блоков, FAQ ===== */
+.advantage {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s;
+}
+
+.advantage:hover {
+  border-color: var(--color-primary);
+}
+
+.advantage__icon {
+  box-sizing: content-box;
+  padding: 14px;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.advantage:hover .advantage__icon {
+  transform: translateY(-3px);
+}
+
+.advantage__title {
+  margin: 0;
+}
+
+.advantage__text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
+  transition-delay: calc(var(--i, 0) * 100ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Линии значков «прорисовываются», когда блок появился */
+.js .advantage__icon path,
+.js .advantage__icon circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.js .advantage.is-visible .advantage__icon path,
+.js .advantage.is-visible .advantage__icon circle {
+  animation: draw-line 0.9s ease forwards;
+  animation-delay: calc(var(--i, 0) * 100ms + 250ms);
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.faq__item[open] > .faq__question::after {
+  transform: rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .js .advantage__icon path,
+  .js .advantage__icon circle {
+    stroke-dashoffset: 0;
+    animation: none;
   }
 }

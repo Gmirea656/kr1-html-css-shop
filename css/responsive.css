@@ -88,13 +88,10 @@ main {
 
 .site-nav {
   width: 100%;
+  margin-top: var(--space-sm);   /* пункт меню не касается кнопки кабинета */
 }
 
-/* На телефоне пункт «О нас» убран из шапки (ссылка есть на главной и в футере), остальные 4 пункта в один ряд */
-.site-nav__item--about {
-  display: none;
-}
-
+/* На телефоне 4 пункта меню в один ряд */
 .site-nav__list {
   display: grid;
   grid-template-columns: repeat(4, auto);
@@ -109,7 +106,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 36px;
   padding: 0 4px;
   font-size: 14px;
   text-align: center;
@@ -158,6 +155,182 @@ main {
   gap: var(--space-sm);
   margin-top: auto;
   padding-top: var(--space-sm);
+}
+
+.catalog-tools {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.cart {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.advantages {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.advantage {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.carousel__track {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__slide {
+  flex: 0 0 88%;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.carousel__slide .review-card__text {
+  flex: 1;
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.carousel__button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+}
+
+.cart .order-summary {
+  order: 1;   /* на телефоне итог под списком товаров */
+}
+
+.cart__list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.cart-item__image {
+  display: block;
+  width: 96px;
+  height: 72px;
+}
+
+.cart-item__info p,
+.cart-item__controls p {
+  margin: 0;
+}
+
+.cart-item__name {
+  display: inline-block;
+}
+
+.cart-item__controls {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.cart-item__remove {
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+}
+
+.cart__clear {
+  margin-top: var(--space-md);
+}
+
+.cart__checkout {
+  width: 100%;
+}
+
+.cart-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.cart-empty__text {
+  margin: 0;
+}
+
+.order-items {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.order-summary__note {
+  margin: var(--space-md) 0;
+}
+
+.toast {
+  position: fixed;
+  right: 78px;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 12px var(--space-md);
+}
+
+.toast__link {
+  white-space: nowrap;
+}
+
+.fly-image {
+  position: fixed;
+  z-index: 130;
+  width: 80px;
+  height: 60px;
 }
 
 .catalog-filters__actions {
@@ -336,16 +509,28 @@ main {
   overflow: auto;
 }
 
-/* Кнопка «Личный кабинет»: на телефоне иконка в правом верхнем углу шапки */
-.account-link {
+/* Кнопки «Личный кабинет» и «Корзина»: на телефоне иконки в правом верхнем углу шапки */
+.site-header__actions {
   position: absolute;
   top: var(--space-md);
   right: 0;
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.account-link,
+.cart-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 4px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 7px;
+}
+
+.account-link svg,
+.cart-link svg {
+  width: 20px;
+  height: 20px;
 }
 
 .account-link__text {
@@ -357,9 +542,10 @@ main {
   white-space: nowrap;
 }
 
-.account-link__count {
-  min-width: 22px;
-  padding: 2px 6px;
+.account-link__count,
+.cart-link__count {
+  min-width: 20px;
+  padding: 2px 4px;
   text-align: center;
 }
 
@@ -582,12 +768,63 @@ main {
 
 /* ===== От 390px: на телефонах пошире шрифт меню 15px ===== */
 @media (min-width: 390px) {
+  .site-header__actions {
+    gap: var(--space-sm);
+  }
+
+  .account-link,
+  .cart-link {
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .account-link svg,
+  .cart-link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .account-link__count,
+  .cart-link__count {
+    min-width: 22px;
+    padding: 2px 6px;
+  }
+
   .site-nav__link {
     font-size: 15px;
   }
 }
 
 @media (min-width: 640px) {
+  .advantages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .carousel__slide {
+    flex-basis: calc((100% - var(--space-md)) / 2);
+  }
+
+  .cart-item {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+  }
+
+  .cart-item__controls {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: var(--space-xs);
+  }
+
+  .toast {
+    right: auto;
+    width: 420px;
+  }
+
+  .catalog-tools {
+    grid-template-columns: 2fr 1fr;
+  }
+
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -621,10 +858,7 @@ main {
   .site-nav {
     display: block;
     width: auto;
-  }
-
-  .site-nav__item--about {
-    display: block;
+    margin-top: 0;
   }
 
   .site-nav__list {
@@ -694,7 +928,7 @@ main {
   }
 
   /* Кнопка кабинета встаёт в строку шапки справа */
-  .account-link {
+  .site-header__actions {
     position: static;
     flex: none;
   }
@@ -732,6 +966,20 @@ main {
    =============================== */
 
 @media (min-width: 900px) {
+  .carousel__slide {
+    flex-basis: calc((100% - 2 * var(--space-md)) / 3);
+  }
+
+  .cart {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+
+  .cart .order-summary {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+  }
+
   .checkout {
     grid-template-columns: minmax(0, 1fr) 360px;
     align-items: start;
@@ -768,6 +1016,10 @@ main {
    =============================== */
 
 @media (min-width: 1024px) {
+  .advantages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .map {
     aspect-ratio: 21 / 9;
   }
