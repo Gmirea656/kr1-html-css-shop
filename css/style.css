@@ -1506,11 +1506,6 @@ a:focus-visible {
 }
 
 /* ===== Почему «Накал», появление блоков, FAQ ===== */
-.advantages-section__lead {
-  margin: 0;
-  color: var(--color-muted);
-}
-
 .advantage {
   border-bottom: 1px solid var(--color-border);
 }

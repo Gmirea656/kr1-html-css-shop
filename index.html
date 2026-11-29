@@ -106,11 +106,8 @@
       </picture>
     </section>
 
-    <section class="section advantages-section" id="advantages">
-      <div class="advantages-section__intro">
-        <h2 class="section__title">Почему «Накал»</h2>
-        <p class="advantages-section__lead">Светильники от независимых мастерских: с гарантией, доставкой и возвратом.</p>
-      </div>
+    <section class="section" id="advantages" aria-labelledby="advantages-title">
+      <h2 class="visually-hidden" id="advantages-title">Почему «Накал»</h2>
 
       <ul class="advantages">
         <li class="advantage reveal">
@@ -144,9 +141,17 @@
       </ul>
     </section>
 
+    <aside class="aside-info" id="delivery">
+      <h2 class="aside-info__title">Доставка, гарантия и возврат</h2>
+      <p class="aside-info__text">
+        Доставляем по Москве за 1–2 дня, по России — за 3–7 дней. На все светильники действует
+        гарантия 2 года. Если лампа не подошла, её можно вернуть в течение 14 дней.
+      </p>
+    </aside>
+
     <section class="section" id="popular">
       <h2 class="section__title">Популярные товары</h2>
-      <div class="products-grid" id="popular-grid"></div>
+      <div class="products-grid products-grid--four" id="popular-grid"></div>
       <p><a class="button button--secondary" href="catalog.html">Весь каталог</a></p>
     </section>
 
@@ -198,14 +203,6 @@
       </div>
     </section>
 
-    <aside class="aside-info" id="delivery">
-      <h2 class="aside-info__title">Доставка, гарантия и возврат</h2>
-      <p class="aside-info__text">
-        Доставляем по Москве за 1–2 дня, по России — за 3–7 дней. На все светильники действует
-        гарантия 2 года. Если лампа не подошла, её можно вернуть в течение 14 дней.
-      </p>
-    </aside>
-
   </main>
 
   <footer class="site-footer">
@@ -226,7 +223,7 @@
           <li><a class="site-footer__link" href="about.html">О нас</a></li>
           <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
           <li><a class="site-footer__link" href="account.html">Личный кабинет</a></li>
-          <li><a class="site-footer__link" href="index.html#delivery">Доставка и гарантия</a></li>
+          <li><a class="site-footer__link" href="index.html#delivery">Доставка</a></li>
         </ul>
       </nav>
 

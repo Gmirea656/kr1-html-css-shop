@@ -641,7 +641,10 @@ if (homeReviews) {
 const popularGrid = document.getElementById('popular-grid');
 
 if (popularGrid) {
-  renderProducts(popularGrid, products.filter((product) => product.isHit), true);
+  const hits = products.filter((product) => product.isHit);
+  const rest = products.filter((product) => !product.isHit && product.inStock);
+
+  renderProducts(popularGrid, hits.concat(rest).slice(0, 4), true);
 }
 
 // Каталог: фильтр.

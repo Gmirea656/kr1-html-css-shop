@@ -72,13 +72,13 @@ main {
   position: relative;
   width: min(100% - 32px, var(--container-width));
   margin-inline: auto;
-  padding: var(--space-md) 0 var(--space-md) 40px;
+  padding: var(--space-md) 0 var(--space-md) 28px;
 }
 
 .pull {
   position: absolute;
   top: -60px;
-  left: -8px;
+  left: -28px;
   width: 60px;
   height: 330px;
 }
@@ -212,16 +212,6 @@ main {
 .cart {
   display: grid;
   gap: var(--space-lg);
-}
-
-.advantages-section {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-.advantages-section__intro {
-  display: grid;
-  gap: var(--space-sm);
 }
 
 .advantages {
@@ -932,11 +922,26 @@ main {
     z-index: 100;
   }
 
+  .pull {
+    left: -8px;
+  }
+
+  .advantages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-xl);
+  }
+
+  .advantage:nth-child(2) {
+    border-top: 1px solid var(--color-border);
+  }
+
   /* Логотип и меню в одну строку */
   .site-header__inner {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding-left: 40px;
     min-height: var(--header-height);
     padding-block: var(--space-sm);
   }
@@ -1101,16 +1106,6 @@ main {
    =============================== */
 
 @media (min-width: 900px) {
-  .advantages-section {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: var(--space-xl);
-    align-items: start;
-  }
-
-  .advantages-section__intro {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-lg));
-  }
 
   .carousel__slide {
     flex-basis: calc((100% - 2 * var(--space-md)) / 3);
@@ -1181,6 +1176,10 @@ main {
 
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .products-grid--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .reviews {
